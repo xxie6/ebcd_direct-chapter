@@ -113,10 +113,11 @@ factor_colors <- Polychrome::kelly.colors(ncol(scaled_L1)+1)[-1]
 L <- scaled_L1
 k <- ncol(L)
 colnames(L) <- paste0("k",1:k)
+set.seed(1)
 p1 <- structure_plot(L,grouping = celltype,
                      colors = factor_colors,
-                     gap = 16,verbose = FALSE) +
-  labs(y = "membership",title = "EBCD-direct on Subset 1")
+                     gap = 16,verbose = FALSE, n = Inf) +
+  labs(y = "loading",title = "EBCD-direct on Subset 1")
 p1
 ```
 
@@ -161,10 +162,11 @@ factor_colors <- Polychrome::kelly.colors(ncol(scaled_L2)+1)[-1]
 L <- scaled_L2
 k <- ncol(L)
 colnames(L) <- paste0("k",1:k)
+set.seed(1)
 p1 <- structure_plot(L,grouping = celltype,
                      colors = factor_colors,
-                     gap = 16,verbose = FALSE) +
-  labs(y = "membership",title = "EBCD-direct on Subset 2")
+                     gap = 16,verbose = FALSE, n = Inf) +
+  labs(y = "loading",title = "EBCD-direct on Subset 2")
 p1
 ```
 
@@ -233,19 +235,21 @@ factor_colors <- Polychrome::kelly.colors(ncol(stability_selection_L)+1)[-1]
 L <- stability_selection_L
 k <- ncol(L)
 colnames(L) <- paste0("k",1:k)
+set.seed(1)
 p1 <- structure_plot(L,grouping = celltype,
                      colors = factor_colors,
-                     gap = 16,verbose = FALSE) +
-  labs(y = "membership",title = "EBCD-direct")
+                     gap = 16,verbose = FALSE, n = Inf) +
+  labs(y = "loading",title = "EBCD-direct")
 p1
 ```
 
 ```{r}
 donor <- sub("-.*$", "", sample_info$id)
+set.seed(1)
 p2 <- structure_plot(L[,c(8:9),drop=FALSE],grouping = donor,
                      colors = factor_colors[8:9],
-                     gap = 16,verbose = FALSE) +
-  labs(y = "membership",title = "EBCD-direct")
+                     gap = 16,verbose = FALSE, n = Inf) +
+  labs(y = "loading",title = "EBCD-direct")
 p2
 ```
 

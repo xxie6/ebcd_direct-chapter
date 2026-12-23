@@ -1,13 +1,9 @@
 ---
-title: "pancreas_celseq2_symebcovmf_stability_selection"
+title: "pancreas_celseq2_simplified_gbcd_stability_selection"
 author: "Annie Xie"
 date: "2026-10-02"
 output: pdf_document
 ---
-
-# Introduction
-
-In this analysis, I try running symEBcovMF on the celseq2 subset of the pancreas dataset. What differentiates this analysis from my previous analysis is I use the stability selection procedure to identify "stable" components.
 
 # Packages
 ```{r}
@@ -149,10 +145,11 @@ L_subset1 <- pancreas_cov_fit_scaled_L_subset1[,factor_correlations_subset1 > 0.
 k <- ncol(L_subset1)
 colnames(L_subset1) <- paste0("k",1:k)
 factor_colors <- Polychrome::kelly.colors(ncol(L_subset1)+1)[-1]
+set.seed(1)
 p1 <- structure_plot(L_subset1,grouping = celltype,
                      colors = factor_colors,
-                     gap = 16,verbose = FALSE) +
-  labs(y = "membership",title = "Simplified GBCD on Subset 1")
+                     gap = 16,verbose = FALSE, n = Inf) +
+  labs(y = "loading",title = "Simplified GBCD on Subset 1")
 p1
 ```
 
@@ -199,10 +196,11 @@ L_subset2 <- pancreas_cov_fit_scaled_L_subset2[,factor_correlations_subset2 > 0.
 k <- ncol(L_subset2)
 colnames(L_subset2) <- paste0("k",1:k)
 factor_colors <- Polychrome::kelly.colors(ncol(L_subset2)+1)[-1]
+set.seed(1)
 p1 <- structure_plot(L_subset2,grouping = celltype,
                      colors = factor_colors,
-                     gap = 16,verbose = FALSE) +
-  labs(y = "membership",title = "Simplified GBCD on Subset 2")
+                     gap = 16,verbose = FALSE, n = Inf) +
+  labs(y = "loading",title = "Simplified GBCD on Subset 2")
 p1
 ```
 
@@ -271,19 +269,21 @@ factor_colors <- Polychrome::kelly.colors(ncol(stability_selection_L)+1)[-1]
 L <- stability_selection_L
 k <- ncol(L)
 colnames(L) <- paste0("k",1:k)
+set.seed(1)
 p1 <- structure_plot(L,grouping = celltype,
                      colors = factor_colors,
-                     gap = 16,verbose = FALSE) +
-  labs(y = "membership",title = "Simplified GBCD")
+                     gap = 16,verbose = FALSE, n = Inf) +
+  labs(y = "loading",title = "Simplified GBCD")
 p1
 ```
 
 ```{r}
 donor <- sub("-.*$", "", sample_info$id)
+set.seed(1)
 p2 <- structure_plot(L,grouping = donor,
                      colors = factor_colors,
-                     gap = 16,verbose = FALSE) +
-  labs(y = "membership",title = "Simplified GBCD")
+                     gap = 16,verbose = FALSE, n = Inf) +
+  labs(y = "loading",title = "Simplified GBCD")
 p2
 ```
 
